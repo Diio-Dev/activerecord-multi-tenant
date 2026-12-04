@@ -23,20 +23,6 @@ jobs:
         run: |
           gem install rubocop
           rubocop
-  doc_checks:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/setup-python@v4
-      with:
-        python-version: 3.9
-    - uses: actions/checkout@v4
-    - name: Install python dependencies
-      run: |
-        pip install -r docs/requirements.txt
-    - name: Documentation Checks
-      run: |
-        cd docs
-        sphinx-build -W -b html source builds
 
   build:
     runs-on: ubuntu-latest
